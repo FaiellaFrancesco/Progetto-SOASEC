@@ -1,8 +1,30 @@
-#   python3.11 -m venv ~/.venvs/soasec
+# Dalla radice del repository, con Python 3.11 o 3.12:
+#   python3.12 -m venv ~/.venvs/soasec
 #   source ~/.venvs/soasec/bin/activate
-#   pip install -r requirements.txt
+#   pip install -r src/chess_eval/requirements.txt
+#   pip install -e .
+#
+# Non sono su pip e vanno aggiunti a mano:
+#   - TimeGNN (la cartella src/ della libreria deve essere importabile)
+#   - Stockfish, solo per l'held-out (brew install stockfish)
+
+# dati ed encoder
 chess==1.11.2
 pandas==3.0.5
 pyarrow==25.0.1
 numpy==2.4.6
 tqdm==4.70.0
+scikit-learn
+
+# modello: le versioni del training finale su Colab
+torch==2.11.0
+torch_geometric==2.8.0
+
+# grafici; matplotlib e seaborn servono anche all'import di TimeGNN
+matplotlib
+seaborn
+
+# altre dipendenze di TimeGNN e dei giocatori LLM
+nltk
+pyxDamerauLevenshtein
+requests

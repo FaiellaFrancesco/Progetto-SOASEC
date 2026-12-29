@@ -376,8 +376,8 @@ class GNNPlayer:
     """
     Reuses the project's own code, so the graph it sees is built exactly as in
     training: load_model from evaluate_models, puzzle_to_data and the legal
-    move mask from playout_models. This file must therefore sit in
-    src/dataset_scripts, next to them (or point --code-dir there).
+    move mask from playout_models. The chess_eval package must be installed
+    (pip install -e . from the repository root).
 
     The plain model does not know n. The timing model does (n_remaining goes
     into its think_time column): for n > 5 it receives values it has never
@@ -1295,7 +1295,9 @@ def default_name(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[1])
+    ap = argparse.ArgumentParser(
+        description="Arbitro del confronto held-out: GNN, LLM e giocatori "
+                    "di controllo contro la difesa di Stockfish.")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("play", help="fa giocare un giocatore su tutto il set")
